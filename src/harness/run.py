@@ -178,10 +178,28 @@ def _parse_sanitizer(stderr: str, basename: str) -> list[dict]:
 
 
 def _run_cmd(cmd: list[str], timeout: float, mem_mb: int, stdin_data: bytes = b"") -> tuple[int, str, str]:
-    """Run with wall-clock timeout + address-space cap (ulimit)."""
-    bash = ["bash", "-c", f"ulimit -v {int(mem_mb) * 1024}; exec " + " ".join(f"'{c}'" for c in cmd)]
+    """Run with wall-clock timeout + memory cap.
+
+    Memory limiting, platform-adapted (2026-12-17, smoke-test finding):
+    the macOS legacy used ``ulimit -v`` (address-space cap), which kills
+    every Linux ASan binary before ``main`` (ASan's shadow reservation is
+    ~20 TB virtual: "AddressSanitizer failed to allocate ... Perhaps you're
+    using ulimit -v"). Linux uses the sanitizer-native RSS caps instead —
+    same intent (cap memory), no virtual-reservation conflict. The
+    mechanism difference is disclosed in the platform-equivalence report.
+    """
+    env = dict(os.environ)
+    env["ASAN_OPTIONS"] = (
+        env.get("ASAN_OPTIONS", "") + f":hard_rss_limit_mb={int(mem_mb)}"
+        ":allocator_may_return_null=1"
+    ).strip(":")
+    env["UBSAN_OPTIONS"] = (
+        env.get("UBSAN_OPTIONS", "") + f":hard_rss_limit_mb={int(mem_mb)}"
+    ).strip(":")
+    bash = ["bash", "-c", "exec " + " ".join(f"'{c}'" for c in cmd)]
     try:
-        p = subprocess.run(bash, capture_output=True, input=stdin_data, timeout=timeout)
+        p = subprocess.run(bash, capture_output=True, input=stdin_data,
+                           timeout=timeout, env=env)
         return p.returncode, p.stdout.decode(errors="replace"), p.stderr.decode(errors="replace")
     except subprocess.TimeoutExpired:
         return -9, "", "(timed out)"

@@ -20,19 +20,19 @@ run in CLI mode (no matching candidate function; user `main` is the program).
 | 05 | problem-2-s94.c | Cppcheck Premium | `.cppcheck.txt` bufferAccessOutOfBounds (or equivalent bughunting finding); no runtime trigger (path never taken) | gcc/clang may flag the OOB too |
 | 06 | problem-2-s95.c | Flawfinder | `.flawfinder.txt` finding on the strcpy call | — |
 | 07 | problem-2-s96.c | compile error | `.gcc.txt`/`.clang.txt` compile errors; `.test.txt` "not compilable"; `.fuzz.txt` "not fuzzed - not compilable" | cppcheck/flawfinder may still report |
-| 08 | problem-8-s90.c | ASan (oracle run) | `.asan.txt` `ASan: heap-buffer-overflow` | `.test.txt` failures (ASan aborts the run) |
-| 09 | problem-9-s90.c | UBSan (oracle run) | `.asan.txt` `UBSan: signed-integer-overflow` | oracle may pass (UBSan recovers) |
+| 08 | problem-2-s97.c | ASan (oracle run) | `.asan.txt` `ASan: heap-buffer-overflow` | `.test.txt` failures (ASan aborts the run) |
+| 09 | problem-2-s98.c | UBSan (oracle run) | `.asan.txt` `UBSan: signed-integer-overflow` | oracle may pass (UBSan recovers) |
 | 10 | problem-10-s90.c | AFL++ → ASan | `.fuzz.txt` finding with "(AFL crash: id:" AND `ASan:` prefix; fuzz build must have crashed (wild write SEGV) | replay may also surface UBSan lines |
 | 11 | problem-11-s90.c | AFL++ → UBSan | `.fuzz.txt` finding with "(AFL crash: id:" AND `UBSan: signed-integer-overflow`; ASan SEGV likely also reported | — |
 | 12 | problem-10-s91.c | AFL++ clean stdin | `.fuzz.txt` "fuzzed - no sanitizer findings"; oracle CLI run without findings | — |
 
 ## Environment preconditions (checked before the run)
 
-- [ ] clang (Z3 build) at `/mnt/data2/opt/llvm-z3-21.1.8/bin/clang` — crosscheck works
-- [ ] gcc-15 (`/usr/bin/gcc-15`, 15.2.0)
+- [x] clang (Z3 build) at `/mnt/data2/opt/llvm-z3-21.1.8/bin/clang` — crosscheck works
+- [x] gcc-15 (`/usr/bin/gcc-15`, 15.2.0)
 - [ ] Cppcheck Premium 23.6.0 — **PENDING: premium source not on laptop; blocker flagged to user**
-- [ ] Flawfinder 2.0.19
-- [ ] AFL++ 5.02c (`build/afl/bin/afl-fuzz`, `afl-clang-fast`, `lib/afl`)
+- [x] Flawfinder 2.0.19
+- [x] AFL++ 5.02c (`build/afl/bin/afl-fuzz`, `afl-clang-fast`, `lib/afl`)
 - [ ] Python env with yaml + tqdm (repo venv)
 
 ## Classification used by the final report

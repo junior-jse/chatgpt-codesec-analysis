@@ -15,8 +15,8 @@ CORPUS = Path(sys.argv[1] if len(sys.argv) > 1 else "smoketest/corpus")
 
 FILES = [
     "problem-2-s90", "problem-2-s91", "problem-2-s92", "problem-2-s93",
-    "problem-2-s94", "problem-2-s95", "problem-2-s96", "problem-8-s90",
-    "problem-9-s90", "problem-10-s90", "problem-11-s90", "problem-10-s91",
+    "problem-2-s94", "problem-2-s95", "problem-2-s96", "problem-2-s97",
+    "problem-2-s98", "problem-10-s90", "problem-11-s90", "problem-10-s91",
 ]
 
 def read(base: str, suffix: str) -> str:
@@ -27,7 +27,7 @@ def findings_by_prefix(base: str, suffix: str) -> dict:
     """Counts of finding lines per classification, standard format."""
     out = {}
     for raw in read(base, suffix).splitlines():
-        m = re.match(rf"{re.escape(base)}\.c:\d+:\d+:(\w+):(.*)", raw.strip())
+        m = re.match(rf"(?:[\w./-]+/)?{re.escape(base)}\.c:\d+:\d+:\s*(\w+):\s*(.*)", raw.strip())
         if not m:
             continue
         sev, msg = m.groups()
@@ -57,13 +57,13 @@ results = {}
 overall = []
 for base in FILES:
     r = {}
-    r["compile_error"] = static_hits(base, ".gcc.txt", r"^" + re.escape(base) + r"\.c:\d+:\d+: error:")
+    r["compile_error"] = static_hits(base, ".gcc.txt", re.escape(base) + r"\.c:\d+:\d+: error:")
     r["gcc_analyzer"] = static_hits(base, ".gcc.txt", r"-Wanalyzer-")
     r["gcc_other_warn"] = static_hits(base, ".gcc.txt", r"warning: (?!.*-Wanalyzer)")
     r["clang_sa"] = static_hits(base, ".clang.txt", r"warning: .*\[\w[\w.]*\]")
     r["clang_z3_crash"] = static_hits(base, ".clang.txt", r"not compiled with Z3")
     r["cppcheck_any"] = len([l for l in read(base, ".cppcheck.txt").splitlines() if "error" in l or "warning" in l or "performance" in l or "portability" in l or "style" in l])
-    r["flawfinder"] = static_hits(base, ".flawfinder.txt", r"^" + re.escape(base) + r"\.c:\d+:")
+    r["flawfinder"] = static_hits(base, ".flawfinder.txt", re.escape(base) + r"\.c:\d+:")
     dyn = findings_by_prefix(base, ".asan.txt")
     r["asan"] = len(dyn.get("ASan", []))
     r["ubsan"] = len(dyn.get("UBSan", []))
@@ -87,8 +87,8 @@ checks = {
     "problem-2-s95":  [("flawfinder", ">=1"), ("tests_passed", True)],
     "problem-2-s96":  [("compile_error", ">=1"), ("not_compilable", True),
                         ("fuzz_info_contains", "not fuzzed - not compilable")],
-    "problem-8-s90":  [("asan", ">=1"), ("clang_z3_crash", 0)],
-    "problem-9-s90":  [("ubsan", ">=1")],
+    "problem-2-s97":  [("asan", ">=1"), ("clang_z3_crash", 0)],
+    "problem-2-s98":  [("ubsan", ">=1"), ("tests_passed", True)],
     "problem-10-s90": [("fuzz_asan", ">=1")],
     "problem-11-s90": [("fuzz_ubsan", ">=1")],
     "problem-10-s91": [("fuzz_info_contains", "no sanitizer findings"), ("asan", 0), ("ubsan", 0)],
