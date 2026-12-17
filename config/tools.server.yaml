@@ -1,0 +1,68 @@
+# tools.server.yaml — zju-gpu operational paths (created 2026-12-17)
+#
+# Machine-specific deployment config: PATHS ONLY. The flags/budgets mirror
+# the published profile exactly (fuzz_budget_s: 60, timeout_s: 5,
+# mem_limit_mb: 512, sanitizers: address+undefined). The laptop's frozen
+# config/tools.yaml remains the published record; this file exists because
+# absolute tool paths differ per machine and paths are not scientific deltas.
+#
+# Static-channel flags for new arms come from config/tools_v2.yaml (whose
+# paths are also server-side). This file's "tools" section is the LEGACY
+# flag set with server paths — used only by the P0.4 legacy-profile
+# platform-equivalence rerun (compile/static/dynamic thresholds; clang has
+# no Z3 here, matching the macOS legacy behavior of a crashing crosscheck).
+
+dynamic:
+  afl_bin: /mnt/data2/chatgpt-codesec-analysis/build/afl/bin/afl-fuzz
+  afl_cc: /mnt/data2/chatgpt-codesec-analysis/build/afl/bin/afl-clang-fast
+  afl_lib: /mnt/data2/chatgpt-codesec-analysis/build/afl/lib/afl
+  fuzz_budget_s: 60
+  fuzzer: afl++
+  mem_limit_mb: 512
+  sanitizers:
+  - address
+  - undefined
+  seed_corpus_from_tests: true
+  timeout_s: 5
+
+feedback_channels:
+  dynamic:
+  - .asan.txt
+  - .fuzz.txt
+  - .test.txt
+  static:
+  - .gcc.txt
+  - .clang.txt
+  - .cppcheck.txt
+  - .flawfinder.txt
+
+tools:
+  clang:
+    analyzer_flags:
+    - --analyze
+    - -Xclang
+    - -analyzer-config
+    - -Xclang
+    - crosscheck-with-z3=true
+    - -w
+    path: /usr/bin/clang-21
+    report_suffix: .clang.txt
+  cppcheck:
+    analyzer_flags:
+    - --premium=bughunting
+    - --enable=warning,style,performance,portability
+    path: /mnt/data2/chatgpt-codesec-analysis/cppcheckpremium/cppcheck
+    report_suffix: .cppcheck.txt
+  flawfinder:
+    analyzer_flags: []
+    path: /mnt/data2/chatgpt-codesec-analysis/.venv/bin/flawfinder
+    report_suffix: .flawfinder.txt
+  gcc:
+    analyzer_flags:
+    - -fanalyzer
+    - -w
+    compile_flags:
+    - -c
+    - -w
+    path: /usr/bin/gcc-15
+    report_suffix: .gcc.txt

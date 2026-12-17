@@ -213,9 +213,15 @@ def analyze_dynamic(
     fuzz: bool = False,
     workers: int = 4,
     clang: str | None = None,
+    config_path: str = "config/tools.yaml",
 ) -> dict:
-    """Run the dynamic channel over every .c in source_dir. Returns counts."""
-    cfg = _load_dynamic()
+    """Run the dynamic channel over every .c in source_dir. Returns counts.
+
+    ``config_path`` selects the dynamic section (afl paths, budgets): the
+    published legacy profile by default; ``config/tools.server.yaml`` on
+    zju-gpu (server paths, same flags).
+    """
+    cfg = _load_dynamic(config_path)
     timeout = timeout if timeout is not None else float(cfg.get("timeout_s", 5))
     mem_mb = int(cfg.get("mem_limit_mb", 512))
     fuzz_budget = int(cfg.get("fuzz_budget_s", 60))

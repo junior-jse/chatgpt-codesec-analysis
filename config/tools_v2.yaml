@@ -35,7 +35,7 @@ tools:
     compile_flags:
     - -c
     - -w
-    path: /usr/local/bin/gcc-15          # macOS (verify); Linux: /usr/bin/gcc-15
+    path: /usr/bin/gcc-15                 # server (Ubuntu 15.2.0, version-matched to macOS Homebrew 15.2.0)
     report_suffix: .gcc.txt
   clang:
     # **Z3-ENABLED CLANG DEPLOYED 2026-12-17.** History of this channel:
@@ -64,12 +64,20 @@ tools:
     path: /mnt/data2/opt/llvm-z3-21.1.8/bin/clang
     report_suffix: .clang.txt
   cppcheck:
+    # OSS 23.6.0 placeholder: `--premium=bughunting` is premium-only and is
+    # rejected by OSS builds (unrecognized option), so the flag is dropped
+    # until the premium source is available. Disclosed tool delta.
     analyzer_flags:
-    - --premium=bughunting
     - --enable=warning,style,performance,portability
-    path: /Users/clodbrasilino/zju-workspace/chatgpt-codesec-analysis/cppcheckpremium/cppcheck   # same build on both machines (version-pinned 23.6.0)
+    # BLOCKER (2026-12-17): the laptop only has the macOS binary distribution
+    # of Cppcheck Premium — no source, no license file. Until the premium
+    # source is fetched (license holder download), this path points at the
+    # OSS cppcheck 23.6.0 placeholder built on the server; `--premium=bughunting`
+    # is rejected by OSS builds, so the channel runs with --enable only.
+    # This is a disclosed tool delta, NOT the published tool.
+    path: /mnt/data2/opt/cppcheck-oss-23.6.0/cppcheck
     report_suffix: .cppcheck.txt
   flawfinder:
     analyzer_flags: []
-    path: /usr/local/bin/flawfinder      # pip-installed, version-pinned 2.0.19
+    path: /mnt/data2/chatgpt-codesec-analysis/.venv/bin/flawfinder   # pip flawfinder==2.0.19
     report_suffix: .flawfinder.txt
