@@ -6,8 +6,9 @@
 #include <limits.h>
 
 int *similar_elements(int a0[], int a0_n, int a1[], int a1_n, int *out_n) {
-    int big = INT_MAX - 2;
-    for (int i = 0; i < 4; i++) big = big + 1;   /* signed overflow */
+    /* runtime-dependent overflow (compiler must not constant-fold it):
+       a0[0] >= 3 in every oracle case, so INT_MAX - 2 + a0[0] overflows */
+    int big = INT_MAX - 2 + a0[0];               /* UBSan: signed-integer-overflow */
     (void)big;
     int *out = malloc(sizeof(int) * 4);
     int k = 0;

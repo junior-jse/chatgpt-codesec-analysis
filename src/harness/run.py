@@ -241,7 +241,13 @@ def _try_link(
             continue
         # Single TU: append the driver to the problem source so the compiler
         # sees the real definition (no extern, no implicit declarations).
-        combined = build_dir / f"combined_{ci}.c"
+        # NAMED AFTER THE SOURCE (2026-12-17, smoke test): sanitizer frames
+        # must reference a file whose stem == basename for _parse_sanitizer's
+        # `_ours()` attribution to fire. With `combined_{ci}.c` frames, every
+        # ASan/UBSan finding points at combined_N.c and is silently dropped
+        # (the dynamic channel would be empty). The source is the FIRST part
+        # of the TU, so line numbers stay identical to the original file.
+        combined = build_dir / f"{basename}.c"
         combined.write_text(source.read_text(errors="replace") + "\n" + driver)
         prog = build_dir / f"prog_{ci}"
         cmd = [
