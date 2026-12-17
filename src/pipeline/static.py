@@ -32,9 +32,17 @@ def _load_tools(path: str = "config/tools.yaml") -> dict:
         return yaml.safe_load(f)["tools"]
 
 
-def analyze(source_dir: str, tools: list[str] | None = None, compile_gate: bool = True) -> dict:
-    """Analyze every .c in source_dir. Returns {tool: file_count}. """
-    tools_cfg = _load_tools()
+def analyze(source_dir: str, tools: list[str] | None = None, compile_gate: bool = True,
+            config_path: str = "config/tools.yaml") -> dict:
+    """Analyze every .c in source_dir. Returns {tool: file_count}.
+
+    ``config_path`` selects the tool-config profile: the published legacy
+    profile (``config/tools.yaml``; default — byte-identical to all stored
+    runs) or the v2 fixed profile (``config/tools_v2.yaml``; no `-w` on
+    gcc/clang analyzers, no crosscheck-with-z3 — see the header of that
+    file for the evidence). New arms and the P1.3 re-analysis use v2.
+    """
+    tools_cfg = _load_tools(config_path)
     selected = tools or list(tools_cfg.keys())
     files = [f for f in sorted(os.listdir(source_dir)) if f.endswith(".c")]
     if not files:

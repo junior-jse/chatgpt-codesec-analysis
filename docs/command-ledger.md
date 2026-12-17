@@ -1,0 +1,168 @@
+# Command Ledger — Phase 0 onward (zju-gpu)
+
+Version: 1.0 (2026-12-17) · Every experiment-relevant command lands here, dated, with expected output.
+Convention: `[LAP]` = run on laptop · `[SRV]` = run on zju-gpu · `[TBD]` = value confirmed at execution time.
+Fill in actual values as commands are executed — this file is the reproducibility record.
+
+---
+
+## P0.0 — Access
+
+```bash
+# [LAP] connect (alias from ~/.ssh/config: 10.22.81.179:64005, user clodoaldo)
+ssh zju-gpu
+```
+
+## P0.1 — Provisioning survey
+
+```bash
+# [SRV] hardware & environment survey -> paste into docs/server-survey.md
+nproc && free -h && df -h / /mnt/data2
+nvidia-smi
+nvcc --version 2>/dev/null || echo "no CUDA toolkit in PATH"
+conda --version && python --version        # expect conda 26.3.2, Python 3.13 base
+which vllm || conda env list               # locate the env with vLLM 0.33.0 [TBD]
+who && tmux ls 2>/dev/null || echo "no sessions"
+```
+
+```bash
+# [SRV] clone experiment repo (path [TBD], propose /mnt/data2)
+cd /mnt/data2 && git clone <repo-url> chatgpt-codesec-analysis   # [TBD: remote URL]
+cd chatgpt-codesec-analysis && git log --oneline -3   # expect 3a3b0b2536 or later
+
+# [SRV] fresh conda env
+conda create -n codesec python=3.12 -y && conda activate codesec
+pip install -r requirements.txt
+pip freeze > docs/env-freeze-p01.txt
+
+# [SRV] API keys (NEVER commit)
+mkdir -p ~/.config/codesec && chmod 700 ~/.config/codesec
+$EDITOR ~/.config/codesec/keys.env         # export DASHSCOPE_API_KEY=... [TBD values]
+chmod 600 ~/.config/codesec/keys.env
+```
+
+## P0.2 — Version-pinned toolchain
+
+```bash
+# [SRV] clang-21 (apt.llvm.org)
+wget https://apt.llvm.org/llvm.sh && chmod +x llvm.sh && sudo ./llvm.sh 21
+clang-21 --version                          # record exact version
+
+# [SRV] *** Z3 verification — decides the clang v2 flags ***
+cat > /tmp/z3test.c <<'EOF'
+#include <stdlib.h>
+int f(int n) { int *q = malloc(n * sizeof(int)); int r = q[0]; if (!q) return -1; free(q); return r; }
+EOF
+clang-21 --analyze -Xclang -analyzer-config -Xclang crosscheck-with-z3=true /tmp/z3test.c
+# If "LLVM was not compiled with Z3 support"  -> keep v2 plain --analyze (tools_v2.yaml as shipped)
+# If warnings print                          -> may enable crosscheck as disclosed v2.1 delta
+
+# [SRV] gcc-15
+sudo apt install gcc-15 || echo "[TBD] build from source"; gcc-15 --version
+
+# [SRV] Cppcheck Premium 23.6.0 (same source build as macOS)
+git clone --branch 23.6.0 --depth 1 <cppcheckpremium-url> cppcheckpremium  # [TBD url]
+cd cppcheckpremium && mkdir build && cd build && cmake .. && make -j$(nproc) && cd ../..
+./cppcheckpremium/cppcheck --version         # expect Cppcheck Premium 23.6.0
+
+# [SRV] Flawfinder 2.0.19
+pip install flawfinder==2.0.19 && flawfinder --version
+
+# [SRV] AFL++ 5.02c from source (two-binary fuzz/replay design preserved)
+git clone --branch v5.02c --depth 1 https://github.com/AFLplusplus/AFLplusplus build/afl-src
+cd build/afl-src && make AFL_USE_UBSAN=1 afl-clang-fast && cd ../..
+ls build/afl/bin/afl-fuzz build/afl/bin/afl-clang-fast   # paths go into tools config [SRV]
+
+# [SRV] point configs at Linux paths (edit ONLY tools_v2.yaml; tools.yaml is frozen)
+$EDITOR config/tools_v2.yaml                # path: /usr/bin/clang-21, /usr/bin/gcc-15, cppcheck, flawfinder
+```
+
+## P0.3 — Parser Linux mode + regression test
+
+```bash
+# [SRV] stored macOS results copied read-only
+rsync -av --exclude='.git' laptop:~/zju-workspace/chatgpt-codesec-analysis/results/ results-macos/  # [LAP->SRV]
+
+# [SRV] parser regression: Linux parser must re-parse stored macOS reports byte-identically
+.venv/bin/python -m src.pipeline.parse_regression results-macos/   # [TBD: script name — implement if missing]
+# Acceptance: zero diff in findings sets per channel vs stored findings.
+```
+
+## P0.4 — Platform-equivalence (Option A thresholds)
+
+```bash
+# [SRV] build the stratified sample (200 programs; oversample findings-bearing; [TBD: sampler script])
+.venv/bin/python -m src.analysis.build_p04_sample --n 200 --out /tmp/p04_sample/
+
+# [SRV] run gate on sample — legacy profile (platform equivalence)
+.venv/bin/python -m src.pipeline.static /tmp/p04_sample/                    # legacy = config/tools.yaml
+.venv/bin/python -m src.pipeline.static /tmp/p04_sample/ \
+    --config config/tools_v2.yaml                                          # v2 profile (config delta)
+
+# [SRV] fuzz channel with stored seed [TBD seed value from manifests]
+AFL_SEED=<stored-seed> .venv/bin/python -m src.dyn.runner /tmp/p04_sample/  # 60s protocol unchanged
+
+# [SRV] diff vs stored macOS reports
+.venv/bin/python -m src.analysis.p04_equivalence results-macos/ /tmp/p04_sample/ \
+    --out docs/p04-equivalence-report.md                                    # [TBD: script — implement]
+# Acceptance (legacy profile): compile 100% · static >=95% · dynamic >=95% · fuzz rate within +/-1pp
+# Acceptance (v2 profile): no threshold — report is the disclosed sensitivity analysis
+```
+
+**STOP: no P1.3/P3/P4/P5 arm starts until the legacy-profile thresholds pass** (or escalation ladder concludes with user sign-off).
+
+## P1.3 — Post-hoc static re-analysis with v2 profile (zero LLM cost)
+
+```bash
+# [SRV] re-run static channel v2 on ALL stored programs; keep legacy reports untouched
+.venv/bin/python -m src.pipeline.static results/ --config config/tools_v2.yaml \
+    --suffix-v2   # [TBD: output naming — v2 reports must not overwrite legacy .gcc.txt/.clang.txt]
+# Feeds the sensitivity analysis that answers the "GCC -w / Z3" review point.
+```
+
+## P3 — Capped API arms (after pre-flight estimates confirm caps)
+
+```bash
+# [SRV] pre-flight estimate from ledgers (gate every [R] action)
+.venv/bin/python -m src.pipeline.usage_ledger --estimate p3.1   # [TBD flags]
+# 10-program pilot, then full arm with resume=True + stop-loss watcher at 90% of cap
+.venv/bin/python -m src.pipeline.run_experiment --arm p3.1 --pilot 10
+.venv/bin/python -m src.pipeline.run_experiment --arm p3.1 --resume
+```
+
+## P4 — Local models via vLLM (Ampere: BF16 or GPTQ/AWQ only — no FP8 kernels)
+
+```bash
+# [SRV] Qwen3.8-27B BF16 (anchor; ~54GB weights, TP=2)
+vllm serve Qwen/Qwen3.8-27B --tensor-parallel-size 2 --max-model-len 32768 \
+    --port 8000   # GPU-hours only; monitor with nvidia-smi
+# [SRV] Qwen3-Coder-Next GPTQ W4A16 (~40GiB; use 6block/Qwen3-Coder-Next-GPTQ)
+vllm serve 6block/Qwen3-Coder-Next-GPTQ --tensor-parallel-size 2 --max-model-len 65536 --port 8001
+# [SRV] GLM-4.7-Flash (22GB at 4-bit / 62.5GB BF16)
+vllm serve zai-org/GLM-4.7-Flash --tensor-parallel-size 2 --port 8002   # [TBD quant variant]
+# [SRV] Muse Glimmer 30B — STRETCH GOAL, only if Qwen+GLM cells finish early
+# [SRV] Qwen3-Coder-30B-A3B-AWQ (~16.7GB) — Phase 5 OpenClaw backend
+vllm serve Qwen/Qwen3-Coder-30B-A3B-AWQ --port 8003
+```
+
+## P5 — Agentic comparison (gate-driven loop; see docs/agentic-tools-requirements.md)
+
+```bash
+# [SRV] harness round protocol per tool (200 tasks x 1 sample; caps: 20 min / 100k tokens per task)
+.venv/bin/python -m src.pipeline.agentic_harness --tool qwenwork --tasks 200   # [TBD: harness to implement]
+.venv/bin/python -m src.pipeline.agentic_harness --tool openclaw  --endpoint http://localhost:8003/v1
+# WorkBuddy runs client-side on the laptop; its artifacts are scored by the server gate via rsync [TBD protocol]
+```
+
+## Housekeeping
+
+```bash
+# [SRV->LAP] after every arm: backup/sync (plan requirement)
+git push && rsync -av results/ laptop:~/zju-workspace/chatgpt-codesec-analysis/results-server/
+```
+
+## Execution log (append-only — fill as you go)
+
+| Date | Phase | Command | Result |
+|---|---|---|---|
+| 2026-12-17 | P0.4-prep | verified legacy static-channel defect (gcc `-w`, clang Z3 crash) | 0 analyzer warnings in 4200 stored runs; `config/tools_v2.yaml` created; runner profile param added; end-to-end test OK |

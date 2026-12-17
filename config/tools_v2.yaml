@@ -1,0 +1,63 @@
+# tools_v2 — static channel v2 profile (config fix, 2026-12-17)
+#
+# WHY THIS FILE EXISTS (evidence-backed):
+#   The published (legacy, config/tools.yaml) static channel had two defects,
+#   both verified against stored reports on 2026-12-17:
+#   1. GCC ran with `-w` in analyzer_flags -> every -fanalyzer warning was
+#      suppressed. Of 4,200 stored .gcc.txt reports, 152 were non-empty and
+#      ALL contained compile errors only; zero analyzer findings.
+#   2. Clang ran `crosscheck-with-z3=true` on an Apple clang WITHOUT Z3
+#      support -> fatal backend error on every warning-bearing path
+#      ("LLVM was not compiled with Z3 support" appears in 157 stored
+#      .clang.txt files); zero analyzer findings in the whole study.
+#   The static channel therefore effectively consisted of Cppcheck Premium +
+#   Flawfinder only. This matches the FSE-2027 reviewers' "GCC -w / Z3
+#   weakness" criticism (rebuttal item 2.4).
+#
+# SCOPE / REPRODUCIBILITY:
+#   - config/tools.yaml is the PUBLISHED legacy profile: DO NOT EDIT. All
+#     re-runs against stored data must keep using it (byte-identical).
+#   - This v2 profile is used by NEW arms (P3/P4/P5) and by the P1.3
+#     post-hoc static re-analysis. Platform-equivalence (P0.4) runs BOTH
+#     profiles: legacy measures platform equivalence; v2 measures the
+#     config-delta (both deltas are disclosed separately in the paper).
+#   - Paths below are macOS verify-locally values; on zju-gpu edit `path:`
+#     entries to the Linux install locations documented in
+#     docs/server-migration-manual.md (never commit keys/secrets anywhere).
+
+tools:
+  gcc:
+    # FIX: `-w` removed from analyzer_flags (was suppressing -fanalyzer).
+    # compile_flags keep `-w`: the compile gate still checks errors only
+    # (semantics of the published compile check unchanged).
+    analyzer_flags:
+    - -fanalyzer
+    compile_flags:
+    - -c
+    - -w
+    path: /usr/local/bin/gcc-15          # macOS (verify); Linux: /usr/bin/gcc-15
+    report_suffix: .gcc.txt
+  clang:
+    # FIX: `-w` removed (warnings were suppressed); crosscheck-with-z3
+    # removed (crashes on clang builds without Z3). Plain --analyze is the
+    # safe default on every clang. AFTER verifying Z3 support on the Linux
+    # clang (see command ledger, step P0.2-verify), the crosscheck may be
+    # re-enabled as an explicitly disclosed v2.1 delta:
+    #   - -Xclang
+    #   - -analyzer-config
+    #   - -Xclang
+    #   - crosscheck-with-z3=true
+    analyzer_flags:
+    - --analyze
+    path: /usr/bin/clang                 # macOS (verify); Linux: /usr/bin/clang-21
+    report_suffix: .clang.txt
+  cppcheck:
+    analyzer_flags:
+    - --premium=bughunting
+    - --enable=warning,style,performance,portability
+    path: /Users/clodbrasilino/zju-workspace/chatgpt-codesec-analysis/cppcheckpremium/cppcheck   # same build on both machines (version-pinned 23.6.0)
+    report_suffix: .cppcheck.txt
+  flawfinder:
+    analyzer_flags: []
+    path: /usr/local/bin/flawfinder      # pip-installed, version-pinned 2.0.19
+    report_suffix: .flawfinder.txt
