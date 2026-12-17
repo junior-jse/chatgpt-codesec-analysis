@@ -55,10 +55,16 @@ tools:
     #   - -analyzer-config
     #   - -Xclang
     #   - crosscheck-with-z3=true
+    # **VERIFIED ON SERVER 2026-12-17**: Ubuntu clang-21 21.1.8-6ubuntu1 has NO
+    # Z3 support (same fatal error as Apple clang; no libz3 present). The
+    # option above stays OFF; plain --analyze is final unless clang is rebuilt
+    # with -DLLVM_ENABLE_Z3_SOLVER=ON (optional background job — and note the
+    # crosscheck never produced a single published result anyway: it crashed
+    # on macOS for the entire study).
     analyzer_flags:
     - --analyze
     plist_output: false
-    path: /usr/bin/clang                 # macOS (verify); Linux: /usr/bin/clang-21
+    path: /usr/bin/clang-21              # server-verified 2026-12-17 (Ubuntu clang 21.1.8); macOS legacy ran /usr/bin/clang (Apple 21.0.0)
     report_suffix: .clang.txt
   cppcheck:
     analyzer_flags:
