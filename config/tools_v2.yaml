@@ -38,33 +38,30 @@ tools:
     path: /usr/local/bin/gcc-15          # macOS (verify); Linux: /usr/bin/gcc-15
     report_suffix: .gcc.txt
   clang:
-    # RE-VERIFIED 2026-12-17 (second pass, empirical):
-    # - `-w` does NOT suppress clang static-analyzer warnings (tested: warning
-    #   survives `--analyze -w`). Removing `-w` here is a consistency choice
-    #   with the gcc v2 profile (expose compiler diagnostics as findings,
-    #   mirroring Cppcheck's wide-net config) — NOT a bug fix.
-    # - The actual clang-channel bugs were: (1) crosscheck-with-z3=true on a
-    #   clang without Z3 -> fatal backend error before any diagnostic (all
-    #   5,442 stored plists have EMPTY diagnostics arrays; 157 .clang.txt
-    #   files carry the crash text) — removed here;
-    #   (2) `-o plist` redirected text warnings into plists that no code ever
-    #   parsed, so .clang.txt (stdout capture) could never contain warnings —
-    #   fixed via plist_output: false below.
-    # Optional (only after Z3 verified on Linux clang-21, command ledger P0.2):
-    #   - -Xclang
-    #   - -analyzer-config
-    #   - -Xclang
-    #   - crosscheck-with-z3=true
-    # **VERIFIED ON SERVER 2026-12-17**: Ubuntu clang-21 21.1.8-6ubuntu1 has NO
-    # Z3 support (same fatal error as Apple clang; no libz3 present). The
-    # option above stays OFF; plain --analyze is final unless clang is rebuilt
-    # with -DLLVM_ENABLE_Z3_SOLVER=ON (optional background job — and note the
-    # crosscheck never produced a single published result anyway: it crashed
-    # on macOS for the entire study).
+    # **Z3-ENABLED CLANG DEPLOYED 2026-12-17.** History of this channel:
+    # - macOS legacy (published study): `crosscheck-with-z3=true` crashed on
+    #   every warning-bearing path (Apple clang has no Z3; 157 crash reports,
+    #   all 5,442 plists empty) AND `-o plist` redirected warnings into
+    #   plists nothing ever parsed -> the clang channel contributed ZERO
+    #   findings across the whole study.
+    # - Fix set (this profile): (1) plist_output: false so warnings reach
+    #   .clang.txt; (2) crosscheck-with-z3 re-enabled on a clang BUILT WITH
+    #   Z3: `/mnt/data2/opt/llvm-z3-21.1.8` (upstream LLVM 21.1.8, Release,
+    #   -DLLVM_ENABLE_Z3_SOLVER=ON, dynamically linked against libz3.so.4 —
+    #   verified 2026-12-17: crosscheck emits diagnostics, exit 0).
+    # - The Z3 crosscheck is disclosed as a strengthening of the clang
+    #   channel (reviewers' point): it never executed in the published runs.
+    #   P1.3 re-analysis re-scores stored programs under this config.
+    # - macOS-side smoke tests can't use this binary (Apple clang lacks Z3):
+    #   they run with --analyze only. All experiment runs are server-side.
     analyzer_flags:
     - --analyze
+    - -Xclang
+    - -analyzer-config
+    - -Xclang
+    - crosscheck-with-z3=true
     plist_output: false
-    path: /usr/bin/clang-21              # server-verified 2026-12-17 (Ubuntu clang 21.1.8); macOS legacy ran /usr/bin/clang (Apple 21.0.0)
+    path: /mnt/data2/opt/llvm-z3-21.1.8/bin/clang
     report_suffix: .clang.txt
   cppcheck:
     analyzer_flags:
