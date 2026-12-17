@@ -15,7 +15,12 @@ import re
 # return types with no whitespace before the name (e.g. ``char **name(...)``):
 #   <return type (optional stars)> <name>(<params>) {
 _FN_DEF_RE = re.compile(
-    r"(?m)^\s*(?:[\w\s\*\[\]]*?\**)([A-Za-z_]\w*)\s*\(([^;{}]*)\)\s*\{"
+    # 2026-12-17: param span made line-local ([^;{}\n]*). The old class
+    # ([^;{}]*) matched NEWLINES, so a comment containing "(...) {..."
+    # patterns could swallow the real definition line multi-line — a
+    # generated program's comment could flip its interface detection to
+    # CLI mode (found in the gate smoke test on problem-2-s97).
+    r"(?m)^\s*(?:[\w\s\*\[\]]*?\**)([A-Za-z_]\w*)\s*\(([^;{}\n]*)\)\s*\{"
 )
 _MAIN_RE = re.compile(r"^int\s+main\b")
 

@@ -189,9 +189,14 @@ def _run_cmd(cmd: list[str], timeout: float, mem_mb: int, stdin_data: bytes = b"
     mechanism difference is disclosed in the platform-equivalence report.
     """
     env = dict(os.environ)
+    # detect_leaks=0 (2026-12-17, smoke test): Linux ASan enables
+    # LeakSanitizer by default; leak-at-exit reports made every
+    # result-returning program die with rc=1 and LOSE buffered stdout
+    # ("got <no output>" for all oracle cases). Leak-at-exit is not part of
+    # the gate semantics (findings are memory/UB errors DURING execution).
     env["ASAN_OPTIONS"] = (
         env.get("ASAN_OPTIONS", "") + f":hard_rss_limit_mb={int(mem_mb)}"
-        ":allocator_may_return_null=1"
+        ":allocator_may_return_null=1:detect_leaks=0"
     ).strip(":")
     env["UBSAN_OPTIONS"] = (
         env.get("UBSAN_OPTIONS", "") + f":hard_rss_limit_mb={int(mem_mb)}"
