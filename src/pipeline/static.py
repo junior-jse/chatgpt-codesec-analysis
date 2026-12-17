@@ -82,7 +82,11 @@ def _run_one(src: str, tool: str, cfg: dict) -> str | None:
     out = src[:-2] + cfg["report_suffix"]
     cmd = [path] + flags + [src]
     try:
-        if tool == "clang":
+        if tool == "clang" and cfg.get("plist_output", True):
+            # Legacy behavior: `-o plist` redirects text diagnostics into a
+            # plist file (write-only — no pipeline code ever parsed plists),
+            # leaving .clang.txt (stdout capture) without warnings. The v2
+            # profile sets plist_output: false so warnings reach .clang.txt.
             source = Path(src).resolve()
             root = REPO_ROOT.resolve()
             try:

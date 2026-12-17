@@ -166,3 +166,4 @@ git push && rsync -av results/ laptop:~/zju-workspace/chatgpt-codesec-analysis/r
 | Date | Phase | Command | Result |
 |---|---|---|---|
 | 2026-12-17 | P0.4-prep | verified legacy static-channel defect (gcc `-w`, clang Z3 crash) | 0 analyzer warnings in 4200 stored runs; `config/tools_v2.yaml` created; runner profile param added; end-to-end test OK |
+| 2026-12-17 | P0.4-prep | **second-pass verification** (user challenge) | gcc `-w` suppression CONFIRMED; clang `-w` does NOT suppress SA warnings — real clang bugs = Z3 crash + `-o plist` redirect (5,442 stored plists all empty; warnings never reached stdout). v2 corrected: `plist_output: false`; regression check: legacy reproduces the 110-byte Z3 crash text byte-identically |

@@ -38,17 +38,26 @@ tools:
     path: /usr/local/bin/gcc-15          # macOS (verify); Linux: /usr/bin/gcc-15
     report_suffix: .gcc.txt
   clang:
-    # FIX: `-w` removed (warnings were suppressed); crosscheck-with-z3
-    # removed (crashes on clang builds without Z3). Plain --analyze is the
-    # safe default on every clang. AFTER verifying Z3 support on the Linux
-    # clang (see command ledger, step P0.2-verify), the crosscheck may be
-    # re-enabled as an explicitly disclosed v2.1 delta:
+    # RE-VERIFIED 2026-12-17 (second pass, empirical):
+    # - `-w` does NOT suppress clang static-analyzer warnings (tested: warning
+    #   survives `--analyze -w`). Removing `-w` here is a consistency choice
+    #   with the gcc v2 profile (expose compiler diagnostics as findings,
+    #   mirroring Cppcheck's wide-net config) — NOT a bug fix.
+    # - The actual clang-channel bugs were: (1) crosscheck-with-z3=true on a
+    #   clang without Z3 -> fatal backend error before any diagnostic (all
+    #   5,442 stored plists have EMPTY diagnostics arrays; 157 .clang.txt
+    #   files carry the crash text) — removed here;
+    #   (2) `-o plist` redirected text warnings into plists that no code ever
+    #   parsed, so .clang.txt (stdout capture) could never contain warnings —
+    #   fixed via plist_output: false below.
+    # Optional (only after Z3 verified on Linux clang-21, command ledger P0.2):
     #   - -Xclang
     #   - -analyzer-config
     #   - -Xclang
     #   - crosscheck-with-z3=true
     analyzer_flags:
     - --analyze
+    plist_output: false
     path: /usr/bin/clang                 # macOS (verify); Linux: /usr/bin/clang-21
     report_suffix: .clang.txt
   cppcheck:
