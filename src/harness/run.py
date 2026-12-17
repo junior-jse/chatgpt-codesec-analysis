@@ -136,11 +136,15 @@ def _matches(expected, got_text: str) -> bool:
     return False
 
 
-def _parse_sanitizer(stderr: str, basename: str) -> list[dict]:
+def _parse_sanitizer(stderr: str, basename: str, max_line: int | None = None) -> list[dict]:
     """Extract ASan/UBSan findings that point into the problem source.
 
     ``basename`` is the file stem (e.g. ``problem-1``); report frames carry
     ``problem-1.c`` (possibly with a path prefix), so match on stem+ext.
+    ``max_line`` (2026-12-17, smoke test): the combined TU is named after
+    the source (see _try_link), so driver-side frames ALSO carry the
+    basename stem. The driver is our code, not the generated program —
+    findings beyond the source's last line are artifacts, not findings.
     """
     findings: list[dict] = []
     seen: set[tuple] = set()
@@ -173,6 +177,8 @@ def _parse_sanitizer(stderr: str, basename: str) -> list[dict]:
                         {"line": int(line), "col": col_i, "severity": "high", "message": f"ASan: {kind}"}
                     )
                 break
+    if max_line is not None:
+        findings = [f for f in findings if f["line"] <= max_line]
     findings.sort(key=lambda f: (f["line"], f["col"]))
     return findings
 
@@ -270,7 +276,8 @@ def _try_link(
             first_compiled = RunOutcome(mode="link", compiled=True, func_name=func["name"], func_line=func["line"])
 
         rc, stdout, stderr = _run_cmd([str(prog)], timeout, mem_mb)
-        findings = _parse_sanitizer(stderr, basename)
+        src_lines = len(source.read_text(errors="replace").splitlines())
+        findings = _parse_sanitizer(stderr, basename, max_line=src_lines)
         if findings:
             out.asan_findings = findings
             out.notes.append(f"sanitizer findings at combo #{ci}")

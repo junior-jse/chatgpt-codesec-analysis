@@ -32,7 +32,10 @@ def findings_by_prefix(base: str, suffix: str) -> dict:
             continue
         sev, msg = m.groups()
         if sev in ("info",):
-            out.setdefault("info", []).append(msg.strip())
+            if "test cases passed" in msg:
+                out.setdefault("tests_passed", []).append(msg)
+            else:
+                out.setdefault("info", []).append(msg.strip())
             continue
         if msg.startswith("ASan:"):
             out.setdefault("ASan", []).append(msg)

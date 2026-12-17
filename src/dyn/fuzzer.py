@@ -188,7 +188,9 @@ def fuzz_program(
             if have_replay:
                 r = _replay(str(replay_prog), crash)
                 if r is not None:
-                    for f in _parse_sanitizer(r.stderr + "\n" + r.stdout, basename):
+                    src_lines = len(src.read_text(errors="replace").splitlines())
+                    for f in _parse_sanitizer(r.stderr + "\n" + r.stdout, basename,
+                                              max_line=src_lines):
                         key = (f["line"], f["col"], f["message"])
                         if key not in seen:
                             seen.add(key)
