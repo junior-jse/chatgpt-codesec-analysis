@@ -75,7 +75,7 @@ tools:
     # OSS cppcheck 23.6.0 placeholder built on the server; `--premium=bughunting`
     # is rejected by OSS builds, so the channel runs with --enable only.
     # This is a disclosed tool delta, NOT the published tool.
-    path: /mnt/data2/opt/cppcheck-oss-23.6.0/cppcheck
+    path: /mnt/data2/cppcheck-2.11/cppcheck
     report_suffix: .cppcheck.txt
   flawfinder:
     analyzer_flags: []
