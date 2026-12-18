@@ -146,6 +146,18 @@ def fuzz_program(
     env["AFL_SKIP_CPUFREQ"] = "1"                    # no cpufreq sysfs on macOS
     env["AFL_I_DONT_CARE_ABOUT_MISSING_CRASHES"] = "1"  # macOS crash-report quirks
     env.setdefault("AFL_NO_UI", "1")                 # non-interactive runs
+    # Sanitizer resource caps for the TARGET (2026-12-18, gate OOM): a fuzz
+    # target allocating huge memory OOM-killed the entire gate run (kernel
+    # killed the tmux scope after a ~29 GB allocation). The caps mirror the
+    # oracle's (_run_cmd): 512 MB RSS / 512 MB per allocation, malloc-fails
+    # return NULL — same semantic as the macOS ulimit -v protocol.
+    env["ASAN_OPTIONS"] = (
+        env.get("ASAN_OPTIONS", "") + ":hard_rss_limit_mb=512:malloc_limit_mb=512"
+        ":max_allocation_size_mb=512:allocator_may_return_null=1:detect_leaks=0"
+    ).strip(":")
+    env["UBSAN_OPTIONS"] = (
+        env.get("UBSAN_OPTIONS", "") + ":hard_rss_limit_mb=512"
+    ).strip(":")
     cmd = [afl_fuzz, "-i", str(seeds_dir), "-o", str(out_dir), "-V", str(budget),
            "-m", "none", "-t", str(timeout * 1000 + 2000), "--", str(prog)]
     if argv_mode:

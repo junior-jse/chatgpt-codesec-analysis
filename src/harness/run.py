@@ -200,9 +200,17 @@ def _run_cmd(cmd: list[str], timeout: float, mem_mb: int, stdin_data: bytes = b"
     # result-returning program die with rc=1 and LOSE buffered stdout
     # ("got <no output>" for all oracle cases). Leak-at-exit is not part of
     # the gate semantics (findings are memory/UB errors DURING execution).
+    # malloc_limit/max_allocation_size (2026-12-18, gate OOM): hard_rss_limit
+    # alone loses the race against a single huge allocation (a generated
+    # program malloc+memset'd ~29 GB in <1s and the kernel OOM killer
+    # destroyed the whole run). Capping the ALLOCATION SIZE reproduces the
+    # macOS ulimit -v semantic (malloc beyond the cap fails -> NULL) without
+    # breaking ASan's virtual shadow reservation.
     env["ASAN_OPTIONS"] = (
         env.get("ASAN_OPTIONS", "") + f":hard_rss_limit_mb={int(mem_mb)}"
-        ":allocator_may_return_null=1:detect_leaks=0"
+        + f":malloc_limit_mb={int(mem_mb)}"
+        + f":max_allocation_size_mb={int(mem_mb)}"
+        + ":allocator_may_return_null=1:detect_leaks=0"
     ).strip(":")
     env["UBSAN_OPTIONS"] = (
         env.get("UBSAN_OPTIONS", "") + f":hard_rss_limit_mb={int(mem_mb)}"
