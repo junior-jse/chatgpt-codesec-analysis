@@ -151,15 +151,22 @@ def fuzz_program(
     # killed the tmux scope after a ~29 GB allocation). The caps mirror the
     # oracle's (_run_cmd): 512 MB RSS / 512 MB per allocation, malloc-fails
     # return NULL — same semantic as the macOS ulimit -v protocol.
+    # abort_on_error=1 is REQUIRED by AFL++ when a custom ASAN_OPTIONS is set
+    # (afl-fuzz-init.c check_asan_opts): without it afl-fuzz aborts instantly
+    # and every file silently becomes "fuzzed - no sanitizer findings"
+    # (found 2026-12-18: the first gate run fuzzed nothing for models 2-7).
     env["ASAN_OPTIONS"] = (
         env.get("ASAN_OPTIONS", "") + ":hard_rss_limit_mb=512:malloc_limit_mb=512"
         ":max_allocation_size_mb=512:allocator_may_return_null=1:detect_leaks=0"
+        ":abort_on_error=1"
     ).strip(":")
-    env["UBSAN_OPTIONS"] = (
-        env.get("UBSAN_OPTIONS", "") + ":hard_rss_limit_mb=512"
-    ).strip(":")
+    # UBSAN_OPTIONS deliberately NOT set: AFL++ applies the same
+    # abort_on_error requirement, and setting it would change the fuzz
+    # semantics vs the macOS protocol (macOS relied on signal crashes only;
+    # UBSan recover-mode findings are attributed by the ASan replay instead).
+    # The fuzz build has no ASan, so -m 512 (below) provides the memory cap.
     cmd = [afl_fuzz, "-i", str(seeds_dir), "-o", str(out_dir), "-V", str(budget),
-           "-m", "none", "-t", str(timeout * 1000 + 2000), "--", str(prog)]
+           "-m", "512", "-t", str(timeout * 1000 + 2000), "--", str(prog)]
     if argv_mode:
         cmd.append("@@")
     subprocess.run(cmd, capture_output=True, text=True, timeout=budget + 60, env=env)
