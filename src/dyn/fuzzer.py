@@ -160,11 +160,18 @@ def fuzz_program(
         ":max_allocation_size_mb=512:allocator_may_return_null=1:detect_leaks=0"
         ":abort_on_error=1:symbolize=0"
     ).strip(":")
-    # UBSAN_OPTIONS deliberately NOT set: AFL++ applies the same
-    # abort_on_error requirement, and setting it would change the fuzz
-    # semantics vs the macOS protocol (macOS relied on signal crashes only;
-    # UBSan recover-mode findings are attributed by the ASan replay instead).
-    # The fuzz build has no ASan, so -m 512 (below) provides the memory cap.
+    # UBSAN_OPTIONS MUST set abort_on_error=1: AFL++ only auto-injects its
+    # sanitizer defaults (halt_on_error=1:abort_on_error=1...) when NO
+    # sanitizer env var is set (afl-common.c set_sanitizer_defaults). Setting
+    # a custom ASAN_OPTIONS suppresses the UBSAN defaults, so without this
+    # line UBSan errors log-and-continue instead of aborting -> AFL saves no
+    # crashes -> the fuzz channel is blind to the dominant LLM bug class
+    # (signed overflow): v1 macOS found 707 fuzz-flagged sources, the first
+    # Linux gate run found 10 (2026-12-19 root cause, user flagged it).
+    # hard_rss_limit_mb keeps the OOM protection (sanitizer_common option).
+    env["UBSAN_OPTIONS"] = (
+        "halt_on_error=1:abort_on_error=1:symbolize=0:hard_rss_limit_mb=512"
+    )
     cmd = [afl_fuzz, "-i", str(seeds_dir), "-o", str(out_dir), "-V", str(budget),
            "-m", "512", "-t", str(timeout * 1000 + 2000), "--", str(prog)]
     if argv_mode:
