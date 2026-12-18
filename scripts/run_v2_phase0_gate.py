@@ -17,9 +17,10 @@ GATE_ROOT = Path("/mnt/data2/v2gate")
 MODELS = ["claude-fable-5", "deepseek-v4-pro", "gemini-3-pro", "glm-5.1",
           "kimi-k3", "openai-gpt56-sol", "qwen-max"]
 # Shared-machine courtesy (2026-12-18): zju-gpu also hosts fly-brain/sniffer
-# workloads (CPU + GPU). The gate runs CPU-only but parallel — cap workers at
-# 3 so the other project always has headroom. Launch the runner under nice.
-WORKERS = 3
+# workloads (CPU + GPU). User decision: run 8 workers (full cores) under
+# nice -n 15 so concurrent workloads always win scheduling — throughput
+# when idle, no starvation for the other project. Zero GPU usage.
+WORKERS = 8
 LOG = Path("/mnt/data2/v2gate/gate-progress.json")
 
 
