@@ -162,7 +162,7 @@ def main() -> None:
     for c in cats:
         out["total"][c] = sum(out["per_model"][m].get(c, 0) for m in MODELS)
     out["total"]["sources"] = sum(out["per_model"][m]["sources"] for m in MODELS)
-    dst = Path(__file__).resolve().parent.parent / "results" / "v2_phase0_channel_report.json"
+    dst = Path(__file__).resolve().parents[2] / "results" / "v2_phase0_channel_report.json"
     dst.parent.mkdir(parents=True, exist_ok=True)
     dst.write_text(json.dumps(out, indent=1))
     print("TOTAL:", json.dumps(out["total"]), flush=True)
