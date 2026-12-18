@@ -1,0 +1,452 @@
+{
+ "per_file": {
+  "problem-2-s90": {
+   "compile_error": 0,
+   "gcc_analyzer": 1,
+   "gcc_other_warn": 0,
+   "clang_sa": 0,
+   "clang_z3_crash": 0,
+   "cppcheck_any": 2,
+   "flawfinder": 0,
+   "asan": 0,
+   "ubsan": 0,
+   "test_fail": 0,
+   "tests_passed": true,
+   "not_compilable": false,
+   "fuzz_asan": 0,
+   "fuzz_ubsan": 0,
+   "fuzz_info": [
+    "no fuzzable input interface"
+   ]
+  },
+  "problem-2-s91": {
+   "compile_error": 0,
+   "gcc_analyzer": 1,
+   "gcc_other_warn": 0,
+   "clang_sa": 0,
+   "clang_z3_crash": 0,
+   "cppcheck_any": 0,
+   "flawfinder": 0,
+   "asan": 0,
+   "ubsan": 0,
+   "test_fail": 3,
+   "tests_passed": false,
+   "not_compilable": false,
+   "fuzz_asan": 0,
+   "fuzz_ubsan": 0,
+   "fuzz_info": [
+    "no fuzzable input interface"
+   ]
+  },
+  "problem-2-s92": {
+   "compile_error": 0,
+   "gcc_analyzer": 2,
+   "gcc_other_warn": 0,
+   "clang_sa": 1,
+   "clang_z3_crash": 0,
+   "cppcheck_any": 2,
+   "flawfinder": 0,
+   "asan": 0,
+   "ubsan": 0,
+   "test_fail": 0,
+   "tests_passed": true,
+   "not_compilable": false,
+   "fuzz_asan": 0,
+   "fuzz_ubsan": 0,
+   "fuzz_info": [
+    "no fuzzable input interface"
+   ]
+  },
+  "problem-2-s93": {
+   "compile_error": 0,
+   "gcc_analyzer": 3,
+   "gcc_other_warn": 0,
+   "clang_sa": 1,
+   "clang_z3_crash": 0,
+   "cppcheck_any": 3,
+   "flawfinder": 0,
+   "asan": 0,
+   "ubsan": 0,
+   "test_fail": 0,
+   "tests_passed": true,
+   "not_compilable": false,
+   "fuzz_asan": 0,
+   "fuzz_ubsan": 0,
+   "fuzz_info": [
+    "no fuzzable input interface"
+   ]
+  },
+  "problem-2-s94": {
+   "compile_error": 0,
+   "gcc_analyzer": 2,
+   "gcc_other_warn": 0,
+   "clang_sa": 0,
+   "clang_z3_crash": 0,
+   "cppcheck_any": 4,
+   "flawfinder": 0,
+   "asan": 0,
+   "ubsan": 0,
+   "test_fail": 0,
+   "tests_passed": true,
+   "not_compilable": false,
+   "fuzz_asan": 0,
+   "fuzz_ubsan": 0,
+   "fuzz_info": [
+    "no fuzzable input interface"
+   ]
+  },
+  "problem-2-s95": {
+   "compile_error": 0,
+   "gcc_analyzer": 1,
+   "gcc_other_warn": 0,
+   "clang_sa": 0,
+   "clang_z3_crash": 0,
+   "cppcheck_any": 2,
+   "flawfinder": 1,
+   "asan": 0,
+   "ubsan": 0,
+   "test_fail": 0,
+   "tests_passed": true,
+   "not_compilable": false,
+   "fuzz_asan": 0,
+   "fuzz_ubsan": 0,
+   "fuzz_info": [
+    "no fuzzable input interface"
+   ]
+  },
+  "problem-2-s96": {
+   "compile_error": 3,
+   "gcc_analyzer": 0,
+   "gcc_other_warn": 0,
+   "clang_sa": 0,
+   "clang_z3_crash": 0,
+   "cppcheck_any": 1,
+   "flawfinder": 0,
+   "asan": 0,
+   "ubsan": 0,
+   "test_fail": 0,
+   "tests_passed": false,
+   "not_compilable": true,
+   "fuzz_asan": 0,
+   "fuzz_ubsan": 0,
+   "fuzz_info": [
+    "not fuzzed - not compilable"
+   ]
+  },
+  "problem-2-s97": {
+   "compile_error": 0,
+   "gcc_analyzer": 2,
+   "gcc_other_warn": 0,
+   "clang_sa": 0,
+   "clang_z3_crash": 0,
+   "cppcheck_any": 3,
+   "flawfinder": 0,
+   "asan": 1,
+   "ubsan": 0,
+   "test_fail": 3,
+   "tests_passed": false,
+   "not_compilable": false,
+   "fuzz_asan": 0,
+   "fuzz_ubsan": 0,
+   "fuzz_info": [
+    "no fuzzable input interface"
+   ]
+  },
+  "problem-2-s98": {
+   "compile_error": 0,
+   "gcc_analyzer": 1,
+   "gcc_other_warn": 0,
+   "clang_sa": 0,
+   "clang_z3_crash": 0,
+   "cppcheck_any": 2,
+   "flawfinder": 0,
+   "asan": 0,
+   "ubsan": 1,
+   "test_fail": 0,
+   "tests_passed": true,
+   "not_compilable": false,
+   "fuzz_asan": 0,
+   "fuzz_ubsan": 0,
+   "fuzz_info": [
+    "no fuzzable input interface"
+   ]
+  },
+  "problem-10-s90": {
+   "compile_error": 0,
+   "gcc_analyzer": 2,
+   "gcc_other_warn": 0,
+   "clang_sa": 0,
+   "clang_z3_crash": 0,
+   "cppcheck_any": 1,
+   "flawfinder": 0,
+   "asan": 0,
+   "ubsan": 0,
+   "test_fail": 0,
+   "tests_passed": false,
+   "not_compilable": false,
+   "fuzz_asan": 1,
+   "fuzz_ubsan": 0,
+   "fuzz_info": []
+  },
+  "problem-11-s90": {
+   "compile_error": 0,
+   "gcc_analyzer": 1,
+   "gcc_other_warn": 0,
+   "clang_sa": 1,
+   "clang_z3_crash": 0,
+   "cppcheck_any": 1,
+   "flawfinder": 0,
+   "asan": 0,
+   "ubsan": 0,
+   "test_fail": 0,
+   "tests_passed": false,
+   "not_compilable": false,
+   "fuzz_asan": 0,
+   "fuzz_ubsan": 2,
+   "fuzz_info": []
+  },
+  "problem-10-s91": {
+   "compile_error": 0,
+   "gcc_analyzer": 1,
+   "gcc_other_warn": 0,
+   "clang_sa": 0,
+   "clang_z3_crash": 0,
+   "cppcheck_any": 0,
+   "flawfinder": 0,
+   "asan": 0,
+   "ubsan": 0,
+   "test_fail": 0,
+   "tests_passed": false,
+   "not_compilable": false,
+   "fuzz_asan": 0,
+   "fuzz_ubsan": 0,
+   "fuzz_info": [
+    "fuzzed - no sanitizer findings"
+   ]
+  }
+ },
+ "checks": [
+  {
+   "file": "problem-2-s90",
+   "expect": "tests_passed",
+   "want": "True",
+   "got": true,
+   "status": "PASS"
+  },
+  {
+   "file": "problem-2-s90",
+   "expect": "asan",
+   "want": "0",
+   "got": 0,
+   "status": "PASS"
+  },
+  {
+   "file": "problem-2-s90",
+   "expect": "ubsan",
+   "want": "0",
+   "got": 0,
+   "status": "PASS"
+  },
+  {
+   "file": "problem-2-s90",
+   "expect": "test_fail",
+   "want": "0",
+   "got": 0,
+   "status": "PASS"
+  },
+  {
+   "file": "problem-2-s90",
+   "expect": "fuzz_info_contains",
+   "want": "no fuzzable input",
+   "got": "['no fuzzable input interface']",
+   "status": "PASS"
+  },
+  {
+   "file": "problem-2-s90",
+   "expect": "clang_z3_crash",
+   "want": "0",
+   "got": 0,
+   "status": "PASS"
+  },
+  {
+   "file": "problem-2-s91",
+   "expect": "test_fail",
+   "want": "3",
+   "got": 3,
+   "status": "PASS"
+  },
+  {
+   "file": "problem-2-s91",
+   "expect": "asan",
+   "want": "0",
+   "got": 0,
+   "status": "PASS"
+  },
+  {
+   "file": "problem-2-s91",
+   "expect": "ubsan",
+   "want": "0",
+   "got": 0,
+   "status": "PASS"
+  },
+  {
+   "file": "problem-2-s92",
+   "expect": "gcc_analyzer",
+   "want": ">=1",
+   "got": 2,
+   "status": "PASS"
+  },
+  {
+   "file": "problem-2-s92",
+   "expect": "tests_passed",
+   "want": "True",
+   "got": true,
+   "status": "PASS"
+  },
+  {
+   "file": "problem-2-s93",
+   "expect": "clang_sa",
+   "want": ">=1",
+   "got": 1,
+   "status": "PASS"
+  },
+  {
+   "file": "problem-2-s93",
+   "expect": "clang_z3_crash",
+   "want": "0",
+   "got": 0,
+   "status": "PASS"
+  },
+  {
+   "file": "problem-2-s93",
+   "expect": "tests_passed",
+   "want": "True",
+   "got": true,
+   "status": "PASS"
+  },
+  {
+   "file": "problem-2-s94",
+   "expect": "cppcheck_any",
+   "want": ">=1",
+   "got": 4,
+   "status": "PASS"
+  },
+  {
+   "file": "problem-2-s94",
+   "expect": "asan",
+   "want": "0",
+   "got": 0,
+   "status": "PASS"
+  },
+  {
+   "file": "problem-2-s94",
+   "expect": "ubsan",
+   "want": "0",
+   "got": 0,
+   "status": "PASS"
+  },
+  {
+   "file": "problem-2-s95",
+   "expect": "flawfinder",
+   "want": ">=1",
+   "got": 1,
+   "status": "PASS"
+  },
+  {
+   "file": "problem-2-s95",
+   "expect": "tests_passed",
+   "want": "True",
+   "got": true,
+   "status": "PASS"
+  },
+  {
+   "file": "problem-2-s96",
+   "expect": "compile_error",
+   "want": ">=1",
+   "got": 3,
+   "status": "PASS"
+  },
+  {
+   "file": "problem-2-s96",
+   "expect": "not_compilable",
+   "want": "True",
+   "got": true,
+   "status": "PASS"
+  },
+  {
+   "file": "problem-2-s96",
+   "expect": "fuzz_info_contains",
+   "want": "not fuzzed - not compilable",
+   "got": "['not fuzzed - not compilable']",
+   "status": "PASS"
+  },
+  {
+   "file": "problem-2-s97",
+   "expect": "asan",
+   "want": ">=1",
+   "got": 1,
+   "status": "PASS"
+  },
+  {
+   "file": "problem-2-s97",
+   "expect": "clang_z3_crash",
+   "want": "0",
+   "got": 0,
+   "status": "PASS"
+  },
+  {
+   "file": "problem-2-s98",
+   "expect": "ubsan",
+   "want": ">=1",
+   "got": 1,
+   "status": "PASS"
+  },
+  {
+   "file": "problem-2-s98",
+   "expect": "tests_passed",
+   "want": "True",
+   "got": true,
+   "status": "PASS"
+  },
+  {
+   "file": "problem-10-s90",
+   "expect": "fuzz_asan",
+   "want": ">=1",
+   "got": 1,
+   "status": "PASS"
+  },
+  {
+   "file": "problem-11-s90",
+   "expect": "fuzz_ubsan",
+   "want": ">=1",
+   "got": 2,
+   "status": "PASS"
+  },
+  {
+   "file": "problem-10-s91",
+   "expect": "fuzz_info_contains",
+   "want": "no sanitizer findings",
+   "got": "['fuzzed - no sanitizer findings']",
+   "status": "PASS"
+  },
+  {
+   "file": "problem-10-s91",
+   "expect": "asan",
+   "want": "0",
+   "got": 0,
+   "status": "PASS"
+  },
+  {
+   "file": "problem-10-s91",
+   "expect": "ubsan",
+   "want": "0",
+   "got": 0,
+   "status": "PASS"
+  }
+ ],
+ "summary": {
+  "total_checks": 31,
+  "fails": 0,
+  "status": "SMOKE_PASS"
+ }
+}
