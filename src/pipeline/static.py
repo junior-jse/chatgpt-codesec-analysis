@@ -33,7 +33,7 @@ def _load_tools(path: str = "config/tools.yaml") -> dict:
 
 
 def analyze(source_dir: str, tools: list[str] | None = None, compile_gate: bool = True,
-            config_path: str = "config/tools.yaml") -> dict:
+            config_path: str = "config/tools.yaml", workers: int = 6) -> dict:
     """Analyze every .c in source_dir. Returns {tool: file_count}.
 
     ``config_path`` selects the tool-config profile: the published legacy
@@ -41,6 +41,9 @@ def analyze(source_dir: str, tools: list[str] | None = None, compile_gate: bool 
     runs) or the v2 fixed profile (``config/tools_v2.yaml``; no `-w` on
     gcc/clang analyzers, no crosscheck-with-z3 — see the header of that
     file for the evidence). New arms and the P1.3 re-analysis use v2.
+    ``workers``: parallel tool invocations. Lower it on shared machines
+    (2026-12-18: zju-gpu hosts concurrent fly-brain workloads — the v2 gate
+    runs with 3 workers + nice).
     """
     tools_cfg = _load_tools(config_path)
     selected = tools or list(tools_cfg.keys())
@@ -49,7 +52,7 @@ def analyze(source_dir: str, tools: list[str] | None = None, compile_gate: bool 
         return {}
 
     results: dict[str, int] = {}
-    with ThreadPoolExecutor(max_workers=6) as pool:
+    with ThreadPoolExecutor(max_workers=workers) as pool:
         futures = []
         for file in files:
             base = os.path.join(source_dir, file)
