@@ -102,14 +102,26 @@ def fuzz_program(
         shutil.rmtree(workdir)
     workdir.mkdir(parents=True, exist_ok=True)
 
-    # --- fuzz build: AFL instrumentation + UBSan (never ASan; broken here) ---
+    # --- fuzz build: AFL instrumentation + ASan + UBSan ---
+    # (2026-12-19, user decision): v1 macOS could not use ASan in the AFL
+    # loop (broken Homebrew-LLVM ASan runtime) — hence the two-binary
+    # design. Linux has no such limitation: ASan+UBSan in the fuzz loop
+    # detects heap bugs directly (under UBSan-only builds they are
+    # invisible unless they hit glibc metadata or an unmapped page).
+    # Requirements when ASan is in the loop: -m none (RLIMIT_AS breaks
+    # ASan's ~20 TB shadow reservation) + allocation caps via
+    # ASAN_OPTIONS malloc_limit/max_allocation_size instead (below).
     prog = workdir / "prog"
     env = dict(os.environ)
     if afl_lib:
         env["AFL_PATH"] = afl_lib  # compiler-rt objects + LLVM passes
+    env["AFL_USE_ASAN"] = "1"
     env["AFL_USE_UBSAN"] = "1"
     build_cmd = [afl_compiler, "-g", "-O1", "-w", str(src), "-o", str(prog)]
     p = subprocess.run(build_cmd, capture_output=True, text=True, env=env, timeout=180)
+    if p.returncode != 0:
+        env.pop("AFL_USE_ASAN", None)
+        p = subprocess.run(build_cmd, capture_output=True, text=True, env=env, timeout=180)
     if p.returncode != 0:
         env.pop("AFL_USE_UBSAN", None)
         p = subprocess.run(build_cmd, capture_output=True, text=True, env=env, timeout=180)
@@ -172,8 +184,12 @@ def fuzz_program(
     env["UBSAN_OPTIONS"] = (
         "halt_on_error=1:abort_on_error=1:symbolize=0:hard_rss_limit_mb=512"
     )
+    # -m none: with ASan in the fuzz build, RLIMIT_AS would break the ~20 TB
+    # shadow reservation (same failure mode as ulimit -v). The huge-allocation
+    # protection comes from ASAN_OPTIONS malloc_limit_mb/max_allocation_size_mb
+    # instead, and hard_rss_limit_mb caps resident memory.
     cmd = [afl_fuzz, "-i", str(seeds_dir), "-o", str(out_dir), "-V", str(budget),
-           "-m", "512", "-t", str(timeout * 1000 + 2000), "--", str(prog)]
+           "-m", "none", "-t", str(timeout * 1000 + 2000), "--", str(prog)]
     if argv_mode:
         cmd.append("@@")
     # subprocess timeout = budget + 180 (2026-12-18: slow-start targets —
