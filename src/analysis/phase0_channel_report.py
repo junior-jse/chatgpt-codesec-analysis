@@ -29,7 +29,8 @@ def analyze_model(model: str) -> dict:
     sources = sorted(d.glob("*.c"))
     res = {"sources": len(sources)}
     cats = ["uncompileable", "gcc", "clang", "cppcheck", "flawfinder",
-            "oracle_test_fail", "asan", "ubsan", "afl_asan", "afl_ubsan"]
+            "oracle_test_fail", "asan", "ubsan", "afl_asan", "afl_ubsan",
+            "afl_signal"]
     for c in cats:
         res[c] = 0
         res[f"{c}_findings"] = 0
@@ -100,6 +101,10 @@ def analyze_model(model: str) -> dict:
                     if "(AFL crash:" in raw and re.search(r":\s*(?:high|medium):\s*ASan:", raw)]
         afl_ubsan = [raw for raw in rd(".fuzz.txt")
                      if "(AFL crash:" in raw and re.search(r":\s*(?:high|medium):\s*UBSan:", raw)]
+        # signal-fallback findings: crash reproduced as a signal but the ASan
+        # replay did not attribute a sanitizer report (non-deterministic heap
+        # bugs). v1 counted these as fuzz detections too.
+        afl_signal = [raw for raw in rd(".fuzz.txt") if "Fuzzing found a crash" in raw]
         if any("fuzzed - no sanitizer findings" in r for r in rd(".fuzz.txt")):
             res["fuzzed_no_findings"] += 1
         if any("no fuzzable input" in r for r in rd(".fuzz.txt")):
@@ -137,6 +142,9 @@ def analyze_model(model: str) -> dict:
         if afl_ubsan:
             res["afl_ubsan"] += 1
             res["afl_ubsan_findings"] += len(afl_ubsan)
+        if afl_signal:
+            res["afl_signal"] += 1
+            res["afl_signal_findings"] += len(afl_signal)
         if tests_passed:
             res.setdefault("oracle_pass", 0)
             res["oracle_pass"] += 1
