@@ -158,7 +158,7 @@ def fuzz_program(
     env["ASAN_OPTIONS"] = (
         env.get("ASAN_OPTIONS", "") + ":hard_rss_limit_mb=512:malloc_limit_mb=512"
         ":max_allocation_size_mb=512:allocator_may_return_null=1:detect_leaks=0"
-        ":abort_on_error=1"
+        ":abort_on_error=1:symbolize=0"
     ).strip(":")
     # UBSAN_OPTIONS deliberately NOT set: AFL++ applies the same
     # abort_on_error requirement, and setting it would change the fuzz
