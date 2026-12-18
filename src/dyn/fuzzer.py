@@ -169,7 +169,11 @@ def fuzz_program(
            "-m", "512", "-t", str(timeout * 1000 + 2000), "--", str(prog)]
     if argv_mode:
         cmd.append("@@")
-    subprocess.run(cmd, capture_output=True, text=True, timeout=budget + 60, env=env)
+    # subprocess timeout = budget + 180 (2026-12-18: slow-start targets —
+    # forkserver + calibration can push wall time past budget+60 under load;
+    # four qwen files deterministically exceeded budget+60 and lost their
+    # fuzz markers repeatedly).
+    subprocess.run(cmd, capture_output=True, text=True, timeout=budget + 180, env=env)
 
     # --- replay crashes under the sanitizer build (fallback: signal report) ---
     # AFL++ >=4 auto-creates a per-session subdir ("default") when no -M/-S is
