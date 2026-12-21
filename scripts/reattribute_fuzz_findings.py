@@ -91,7 +91,7 @@ def main() -> None:
             base = marker.stem[:-len(".fuzz")]
             if base not in stems:
                 continue
-            src = marker.with_suffix(".c")
+            src = marker.parent / (base + ".c")
             if not src.exists():
                 continue
             findings = replay_findings(src, base, stems[base])
