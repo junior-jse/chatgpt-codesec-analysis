@@ -199,6 +199,15 @@ def fuzz_program(
     subprocess.run(cmd, capture_output=True, text=True, timeout=budget + 180, env=env)
 
     # --- replay crashes under the sanitizer build (fallback: signal report) ---
+    # REPLAY SYMBOLIZATION (2026-12-19, root cause #4): the fuzz-loop env sets
+    # ASAN_OPTIONS symbolize=0 (AFL++ requires it for custom options), which
+    # strips file:line frames from ASan reports — _parse_sanitizer then
+    # attributes NOTHING (afl_asan = 0 across a full gate run). The replay
+    # subprocess is not under AFL's env check, so it uses symbolize=1 with the
+    # same resource caps: ASan reports carry file:line and attribute normally.
+    env_replay = dict(env)
+    env_replay["ASAN_OPTIONS"] = env.get("ASAN_OPTIONS", "").replace(
+        "symbolize=0", "symbolize=1")
     # AFL++ >=4 auto-creates a per-session subdir ("default") when no -M/-S is
     # given, so crashes may live in out/crashes or out/default/crashes.
     crashes_dir = out_dir / "crashes"
@@ -217,11 +226,11 @@ def fuzz_program(
             if argv_mode:
                 return subprocess.run(
                     [binary, str(crash)], capture_output=True, text=True,
-                    timeout=timeout, env=env,
+                    timeout=timeout, env=env_replay,
                 )
             return subprocess.run(
                 ["bash", "-c", f"exec '{binary}' < '{crash}'"],
-                capture_output=True, text=True, timeout=timeout, env=env,
+                capture_output=True, text=True, timeout=timeout, env=env_replay,
             )
         except subprocess.TimeoutExpired:
             return None
