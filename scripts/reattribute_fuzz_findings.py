@@ -78,7 +78,7 @@ def replay_findings(src: Path, base: str, crashes: list[Path]) -> list[str]:
 def main() -> None:
     stems = {}
     for cd in glob.glob(str(ART / "*/fuzz/out/*/crashes")):
-        stem = cd.split("/")[2]
+        stem = Path(cd).parts[-5]  # .../adhoc/{stem}/fuzz/out/{default}/crashes
         inputs = [Path(c) for c in sorted(glob.glob(cd + "/id:*"))]
         inputs = [c for c in inputs if c.stat().st_size > 0]
         if inputs:
