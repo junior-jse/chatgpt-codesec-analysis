@@ -32,9 +32,13 @@ CLANG = "/usr/bin/clang"
 BUILD = Path("/tmp/chatgpt-codesec-analysis/reattribute")
 
 ASAN_OPTS = ("detect_leaks=0:hard_rss_limit_mb=512:malloc_limit_mb=512:"
-             "max_allocation_size_mb=512:allocator_may_return_null=1:symbolize=1")
-UBSAN_OPTS = "hard_rss_limit_mb=512:symbolize=1"  # recover mode: both ASan and
-# UBSan reports collected in one run; halt/abort not needed for attribution.
+             "max_allocation_size_mb=512:allocator_may_return_null=1:"
+             "abort_on_error=1:symbolize=1")
+# Abort semantics (halt_on_error=1:abort_on_error=1) MUST match the gate
+# replay env: crash inputs were SAVED because they aborted — replaying them
+# in recover mode diverges (execution continues past the first UB) and
+# misses the ASan-caused crashes. symbolize=1 restores file:line frames.
+UBSAN_OPTS = "halt_on_error=1:abort_on_error=1:symbolize=1:hard_rss_limit_mb=512"
 
 
 def replay_findings(src: Path, base: str, crashes: list[Path]) -> list[str]:
