@@ -1,0 +1,902 @@
+{
+ "per_model": {
+  "claude-fable-5": {
+   "sources": 2922,
+   "gcc": {
+    "v1": 0,
+    "v2": 76,
+    "both": 0,
+    "v1_only": 0,
+    "v2_only": 76,
+    "jaccard": 0.0
+   },
+   "gcc_allwarn": {
+    "v1": 0,
+    "v2": 76,
+    "both": 0,
+    "v1_only": 0,
+    "v2_only": 76,
+    "jaccard": 0.0
+   },
+   "clang": {
+    "v1": 4,
+    "v2": 17,
+    "both": 4,
+    "v1_only": 0,
+    "v2_only": 13,
+    "jaccard": 0.235
+   },
+   "flawfinder": {
+    "v1": 732,
+    "v2": 732,
+    "both": 732,
+    "v1_only": 0,
+    "v2_only": 0,
+    "jaccard": 1.0
+   },
+   "asan": {
+    "v1": 0,
+    "v2": 10,
+    "both": 0,
+    "v1_only": 0,
+    "v2_only": 10,
+    "jaccard": 0.0
+   },
+   "ubsan": {
+    "v1": 0,
+    "v2": 0,
+    "both": 0,
+    "v1_only": 0,
+    "v2_only": 0,
+    "jaccard": 1.0
+   },
+   "fuzz_ubsan": {
+    "v1": 58,
+    "v2": 78,
+    "both": 56,
+    "v1_only": 2,
+    "v2_only": 22,
+    "jaccard": 0.7
+   },
+   "fuzz_asan": {
+    "v1": 0,
+    "v2": 0,
+    "both": 0,
+    "v1_only": 0,
+    "v2_only": 0,
+    "jaccard": 1.0
+   },
+   "fuzz_signal": {
+    "v1": 7,
+    "v2": 0,
+    "both": 0,
+    "v1_only": 7,
+    "v2_only": 0,
+    "jaccard": 0.0
+   },
+   "oracle_fail": {
+    "v1": 96,
+    "v2": 86,
+    "both": 86,
+    "v1_only": 10,
+    "v2_only": 0,
+    "jaccard": 0.896
+   },
+   "oracle_pass": {
+    "v1": 303,
+    "v2": 296,
+    "both": 296,
+    "v1_only": 7,
+    "v2_only": 0,
+    "jaccard": 0.977
+   },
+   "gcc_v2only_tp": {
+    "flagged": 76,
+    "defect_rate_flagged": 0.013,
+    "defect_rate_unflagged": 0.032,
+    "lift": 0.41
+   },
+   "gcc_clean_tp": {
+    "flagged": 2846,
+    "defect_rate_flagged": 0.032,
+    "defect_rate_unflagged": 0.013,
+    "lift": 2.43
+   },
+   "clang_v2only_tp": {
+    "flagged": 13,
+    "defect_rate_flagged": 0.077,
+    "defect_rate_unflagged": 0.031,
+    "lift": 2.46
+   },
+   "clang_clean_tp": {
+    "flagged": 2905,
+    "defect_rate_flagged": 0.031,
+    "defect_rate_unflagged": 0.059,
+    "lift": 0.53
+   }
+  },
+  "deepseek-v4-pro": {
+   "sources": 2922,
+   "gcc": {
+    "v1": 0,
+    "v2": 178,
+    "both": 0,
+    "v1_only": 0,
+    "v2_only": 178,
+    "jaccard": 0.0
+   },
+   "gcc_allwarn": {
+    "v1": 0,
+    "v2": 209,
+    "both": 0,
+    "v1_only": 0,
+    "v2_only": 209,
+    "jaccard": 0.0
+   },
+   "clang": {
+    "v1": 13,
+    "v2": 100,
+    "both": 13,
+    "v1_only": 0,
+    "v2_only": 87,
+    "jaccard": 0.13
+   },
+   "flawfinder": {
+    "v1": 685,
+    "v2": 685,
+    "both": 685,
+    "v1_only": 0,
+    "v2_only": 0,
+    "jaccard": 1.0
+   },
+   "asan": {
+    "v1": 7,
+    "v2": 30,
+    "both": 4,
+    "v1_only": 3,
+    "v2_only": 26,
+    "jaccard": 0.121
+   },
+   "ubsan": {
+    "v1": 3,
+    "v2": 15,
+    "both": 1,
+    "v1_only": 2,
+    "v2_only": 14,
+    "jaccard": 0.059
+   },
+   "fuzz_ubsan": {
+    "v1": 120,
+    "v2": 160,
+    "both": 115,
+    "v1_only": 5,
+    "v2_only": 45,
+    "jaccard": 0.697
+   },
+   "fuzz_asan": {
+    "v1": 0,
+    "v2": 13,
+    "both": 0,
+    "v1_only": 0,
+    "v2_only": 13,
+    "jaccard": 0.0
+   },
+   "fuzz_signal": {
+    "v1": 42,
+    "v2": 0,
+    "both": 0,
+    "v1_only": 42,
+    "v2_only": 0,
+    "jaccard": 0.0
+   },
+   "oracle_fail": {
+    "v1": 187,
+    "v2": 119,
+    "both": 115,
+    "v1_only": 72,
+    "v2_only": 4,
+    "jaccard": 0.602
+   },
+   "oracle_pass": {
+    "v1": 241,
+    "v2": 312,
+    "both": 236,
+    "v1_only": 5,
+    "v2_only": 76,
+    "jaccard": 0.744
+   },
+   "gcc_v2only_tp": {
+    "flagged": 178,
+    "defect_rate_flagged": 0.084,
+    "defect_rate_unflagged": 0.044,
+    "lift": 1.91
+   },
+   "gcc_clean_tp": {
+    "flagged": 2744,
+    "defect_rate_flagged": 0.044,
+    "defect_rate_unflagged": 0.084,
+    "lift": 0.52
+   },
+   "clang_v2only_tp": {
+    "flagged": 87,
+    "defect_rate_flagged": 0.08,
+    "defect_rate_unflagged": 0.046,
+    "lift": 1.77
+   },
+   "clang_clean_tp": {
+    "flagged": 2822,
+    "defect_rate_flagged": 0.046,
+    "defect_rate_unflagged": 0.07,
+    "lift": 0.65
+   }
+  },
+  "gemini-3-pro": {
+   "sources": 2922,
+   "gcc": {
+    "v1": 0,
+    "v2": 112,
+    "both": 0,
+    "v1_only": 0,
+    "v2_only": 112,
+    "jaccard": 0.0
+   },
+   "gcc_allwarn": {
+    "v1": 0,
+    "v2": 117,
+    "both": 0,
+    "v1_only": 0,
+    "v2_only": 117,
+    "jaccard": 0.0
+   },
+   "clang": {
+    "v1": 18,
+    "v2": 58,
+    "both": 18,
+    "v1_only": 0,
+    "v2_only": 40,
+    "jaccard": 0.31
+   },
+   "flawfinder": {
+    "v1": 456,
+    "v2": 456,
+    "both": 456,
+    "v1_only": 0,
+    "v2_only": 0,
+    "jaccard": 1.0
+   },
+   "asan": {
+    "v1": 0,
+    "v2": 18,
+    "both": 0,
+    "v1_only": 0,
+    "v2_only": 18,
+    "jaccard": 0.0
+   },
+   "ubsan": {
+    "v1": 1,
+    "v2": 10,
+    "both": 1,
+    "v1_only": 0,
+    "v2_only": 9,
+    "jaccard": 0.1
+   },
+   "fuzz_ubsan": {
+    "v1": 65,
+    "v2": 86,
+    "both": 64,
+    "v1_only": 1,
+    "v2_only": 22,
+    "jaccard": 0.736
+   },
+   "fuzz_asan": {
+    "v1": 0,
+    "v2": 5,
+    "both": 0,
+    "v1_only": 0,
+    "v2_only": 5,
+    "jaccard": 0.0
+   },
+   "fuzz_signal": {
+    "v1": 15,
+    "v2": 2,
+    "both": 1,
+    "v1_only": 14,
+    "v2_only": 1,
+    "jaccard": 0.062
+   },
+   "oracle_fail": {
+    "v1": 88,
+    "v2": 88,
+    "both": 88,
+    "v1_only": 0,
+    "v2_only": 0,
+    "jaccard": 1.0
+   },
+   "oracle_pass": {
+    "v1": 308,
+    "v2": 308,
+    "both": 308,
+    "v1_only": 0,
+    "v2_only": 0,
+    "jaccard": 1.0
+   },
+   "gcc_v2only_tp": {
+    "flagged": 112,
+    "defect_rate_flagged": 0.089,
+    "defect_rate_unflagged": 0.031,
+    "lift": 2.92
+   },
+   "gcc_clean_tp": {
+    "flagged": 2810,
+    "defect_rate_flagged": 0.031,
+    "defect_rate_unflagged": 0.089,
+    "lift": 0.34
+   },
+   "clang_v2only_tp": {
+    "flagged": 40,
+    "defect_rate_flagged": 0.05,
+    "defect_rate_unflagged": 0.033,
+    "lift": 1.53
+   },
+   "clang_clean_tp": {
+    "flagged": 2864,
+    "defect_rate_flagged": 0.032,
+    "defect_rate_unflagged": 0.052,
+    "lift": 0.63
+   }
+  },
+  "glm-5.1": {
+   "sources": 2922,
+   "gcc": {
+    "v1": 0,
+    "v2": 177,
+    "both": 0,
+    "v1_only": 0,
+    "v2_only": 177,
+    "jaccard": 0.0
+   },
+   "gcc_allwarn": {
+    "v1": 0,
+    "v2": 195,
+    "both": 0,
+    "v1_only": 0,
+    "v2_only": 195,
+    "jaccard": 0.0
+   },
+   "clang": {
+    "v1": 19,
+    "v2": 78,
+    "both": 19,
+    "v1_only": 0,
+    "v2_only": 59,
+    "jaccard": 0.244
+   },
+   "flawfinder": {
+    "v1": 670,
+    "v2": 670,
+    "both": 670,
+    "v1_only": 0,
+    "v2_only": 0,
+    "jaccard": 1.0
+   },
+   "asan": {
+    "v1": 1,
+    "v2": 33,
+    "both": 1,
+    "v1_only": 0,
+    "v2_only": 32,
+    "jaccard": 0.03
+   },
+   "ubsan": {
+    "v1": 2,
+    "v2": 7,
+    "both": 1,
+    "v1_only": 1,
+    "v2_only": 6,
+    "jaccard": 0.125
+   },
+   "fuzz_ubsan": {
+    "v1": 27,
+    "v2": 32,
+    "both": 24,
+    "v1_only": 3,
+    "v2_only": 8,
+    "jaccard": 0.686
+   },
+   "fuzz_asan": {
+    "v1": 0,
+    "v2": 0,
+    "both": 0,
+    "v1_only": 0,
+    "v2_only": 0,
+    "jaccard": 1.0
+   },
+   "fuzz_signal": {
+    "v1": 7,
+    "v2": 3,
+    "both": 2,
+    "v1_only": 5,
+    "v2_only": 1,
+    "jaccard": 0.25
+   },
+   "oracle_fail": {
+    "v1": 189,
+    "v2": 108,
+    "both": 104,
+    "v1_only": 85,
+    "v2_only": 4,
+    "jaccard": 0.539
+   },
+   "oracle_pass": {
+    "v1": 200,
+    "v2": 274,
+    "both": 187,
+    "v1_only": 13,
+    "v2_only": 87,
+    "jaccard": 0.652
+   },
+   "gcc_v2only_tp": {
+    "flagged": 177,
+    "defect_rate_flagged": 0.107,
+    "defect_rate_unflagged": 0.039,
+    "lift": 2.73
+   },
+   "gcc_clean_tp": {
+    "flagged": 2745,
+    "defect_rate_flagged": 0.039,
+    "defect_rate_unflagged": 0.107,
+    "lift": 0.37
+   },
+   "clang_v2only_tp": {
+    "flagged": 59,
+    "defect_rate_flagged": 0.169,
+    "defect_rate_unflagged": 0.041,
+    "lift": 4.15
+   },
+   "clang_clean_tp": {
+    "flagged": 2844,
+    "defect_rate_flagged": 0.041,
+    "defect_rate_unflagged": 0.141,
+    "lift": 0.29
+   }
+  },
+  "kimi-k3": {
+   "sources": 2922,
+   "gcc": {
+    "v1": 0,
+    "v2": 111,
+    "both": 0,
+    "v1_only": 0,
+    "v2_only": 111,
+    "jaccard": 0.0
+   },
+   "gcc_allwarn": {
+    "v1": 0,
+    "v2": 144,
+    "both": 0,
+    "v1_only": 0,
+    "v2_only": 144,
+    "jaccard": 0.0
+   },
+   "clang": {
+    "v1": 13,
+    "v2": 49,
+    "both": 12,
+    "v1_only": 1,
+    "v2_only": 37,
+    "jaccard": 0.24
+   },
+   "flawfinder": {
+    "v1": 888,
+    "v2": 888,
+    "both": 888,
+    "v1_only": 0,
+    "v2_only": 0,
+    "jaccard": 1.0
+   },
+   "asan": {
+    "v1": 0,
+    "v2": 24,
+    "both": 0,
+    "v1_only": 0,
+    "v2_only": 24,
+    "jaccard": 0.0
+   },
+   "ubsan": {
+    "v1": 1,
+    "v2": 9,
+    "both": 1,
+    "v1_only": 0,
+    "v2_only": 8,
+    "jaccard": 0.111
+   },
+   "fuzz_ubsan": {
+    "v1": 84,
+    "v2": 127,
+    "both": 80,
+    "v1_only": 4,
+    "v2_only": 47,
+    "jaccard": 0.611
+   },
+   "fuzz_asan": {
+    "v1": 0,
+    "v2": 0,
+    "both": 0,
+    "v1_only": 0,
+    "v2_only": 0,
+    "jaccard": 1.0
+   },
+   "fuzz_signal": {
+    "v1": 43,
+    "v2": 16,
+    "both": 10,
+    "v1_only": 33,
+    "v2_only": 6,
+    "jaccard": 0.204
+   },
+   "oracle_fail": {
+    "v1": 186,
+    "v2": 99,
+    "both": 96,
+    "v1_only": 90,
+    "v2_only": 3,
+    "jaccard": 0.508
+   },
+   "oracle_pass": {
+    "v1": 197,
+    "v2": 273,
+    "both": 189,
+    "v1_only": 8,
+    "v2_only": 84,
+    "jaccard": 0.673
+   },
+   "gcc_v2only_tp": {
+    "flagged": 111,
+    "defect_rate_flagged": 0.054,
+    "defect_rate_unflagged": 0.038,
+    "lift": 1.42
+   },
+   "gcc_clean_tp": {
+    "flagged": 2811,
+    "defect_rate_flagged": 0.038,
+    "defect_rate_unflagged": 0.054,
+    "lift": 0.7
+   },
+   "clang_v2only_tp": {
+    "flagged": 37,
+    "defect_rate_flagged": 0.135,
+    "defect_rate_unflagged": 0.037,
+    "lift": 3.61
+   },
+   "clang_clean_tp": {
+    "flagged": 2873,
+    "defect_rate_flagged": 0.038,
+    "defect_rate_unflagged": 0.102,
+    "lift": 0.37
+   }
+  },
+  "openai-gpt56-sol": {
+   "sources": 2922,
+   "gcc": {
+    "v1": 0,
+    "v2": 53,
+    "both": 0,
+    "v1_only": 0,
+    "v2_only": 53,
+    "jaccard": 0.0
+   },
+   "gcc_allwarn": {
+    "v1": 0,
+    "v2": 81,
+    "both": 0,
+    "v1_only": 0,
+    "v2_only": 81,
+    "jaccard": 0.0
+   },
+   "clang": {
+    "v1": 7,
+    "v2": 25,
+    "both": 7,
+    "v1_only": 0,
+    "v2_only": 18,
+    "jaccard": 0.28
+   },
+   "flawfinder": {
+    "v1": 1030,
+    "v2": 1030,
+    "both": 1030,
+    "v1_only": 0,
+    "v2_only": 0,
+    "jaccard": 1.0
+   },
+   "asan": {
+    "v1": 0,
+    "v2": 2,
+    "both": 0,
+    "v1_only": 0,
+    "v2_only": 2,
+    "jaccard": 0.0
+   },
+   "ubsan": {
+    "v1": 1,
+    "v2": 2,
+    "both": 1,
+    "v1_only": 0,
+    "v2_only": 1,
+    "jaccard": 0.5
+   },
+   "fuzz_ubsan": {
+    "v1": 15,
+    "v2": 19,
+    "both": 10,
+    "v1_only": 5,
+    "v2_only": 9,
+    "jaccard": 0.417
+   },
+   "fuzz_asan": {
+    "v1": 1,
+    "v2": 0,
+    "both": 0,
+    "v1_only": 1,
+    "v2_only": 0,
+    "jaccard": 0.0
+   },
+   "fuzz_signal": {
+    "v1": 3,
+    "v2": 2,
+    "both": 0,
+    "v1_only": 3,
+    "v2_only": 2,
+    "jaccard": 0.0
+   },
+   "oracle_fail": {
+    "v1": 54,
+    "v2": 30,
+    "both": 30,
+    "v1_only": 24,
+    "v2_only": 0,
+    "jaccard": 0.556
+   },
+   "oracle_pass": {
+    "v1": 140,
+    "v2": 111,
+    "both": 110,
+    "v1_only": 30,
+    "v2_only": 1,
+    "jaccard": 0.78
+   },
+   "gcc_v2only_tp": {
+    "flagged": 53,
+    "defect_rate_flagged": 0.0,
+    "defect_rate_unflagged": 0.011,
+    "lift": 0.0
+   },
+   "gcc_clean_tp": {
+    "flagged": 2869,
+    "defect_rate_flagged": 0.011,
+    "defect_rate_unflagged": 0.0,
+    "lift": null
+   },
+   "clang_v2only_tp": {
+    "flagged": 18,
+    "defect_rate_flagged": 0.0,
+    "defect_rate_unflagged": 0.011,
+    "lift": 0.0
+   },
+   "clang_clean_tp": {
+    "flagged": 2897,
+    "defect_rate_flagged": 0.011,
+    "defect_rate_unflagged": 0.0,
+    "lift": null
+   }
+  },
+  "qwen-max": {
+   "sources": 2922,
+   "gcc": {
+    "v1": 0,
+    "v2": 387,
+    "both": 0,
+    "v1_only": 0,
+    "v2_only": 387,
+    "jaccard": 0.0
+   },
+   "gcc_allwarn": {
+    "v1": 0,
+    "v2": 499,
+    "both": 0,
+    "v1_only": 0,
+    "v2_only": 499,
+    "jaccard": 0.0
+   },
+   "clang": {
+    "v1": 12,
+    "v2": 116,
+    "both": 12,
+    "v1_only": 0,
+    "v2_only": 104,
+    "jaccard": 0.103
+   },
+   "flawfinder": {
+    "v1": 416,
+    "v2": 416,
+    "both": 416,
+    "v1_only": 0,
+    "v2_only": 0,
+    "jaccard": 1.0
+   },
+   "asan": {
+    "v1": 0,
+    "v2": 73,
+    "both": 0,
+    "v1_only": 0,
+    "v2_only": 73,
+    "jaccard": 0.0
+   },
+   "ubsan": {
+    "v1": 13,
+    "v2": 27,
+    "both": 3,
+    "v1_only": 10,
+    "v2_only": 24,
+    "jaccard": 0.081
+   },
+   "fuzz_ubsan": {
+    "v1": 130,
+    "v2": 230,
+    "both": 127,
+    "v1_only": 3,
+    "v2_only": 103,
+    "jaccard": 0.545
+   },
+   "fuzz_asan": {
+    "v1": 4,
+    "v2": 0,
+    "both": 0,
+    "v1_only": 4,
+    "v2_only": 0,
+    "jaccard": 0.0
+   },
+   "fuzz_signal": {
+    "v1": 86,
+    "v2": 25,
+    "both": 8,
+    "v1_only": 78,
+    "v2_only": 17,
+    "jaccard": 0.078
+   },
+   "oracle_fail": {
+    "v1": 167,
+    "v2": 111,
+    "both": 111,
+    "v1_only": 56,
+    "v2_only": 0,
+    "jaccard": 0.665
+   },
+   "oracle_pass": {
+    "v1": 235,
+    "v2": 291,
+    "both": 235,
+    "v1_only": 0,
+    "v2_only": 56,
+    "jaccard": 0.808
+   },
+   "gcc_v2only_tp": {
+    "flagged": 387,
+    "defect_rate_flagged": 0.168,
+    "defect_rate_unflagged": 0.043,
+    "lift": 3.87
+   },
+   "gcc_clean_tp": {
+    "flagged": 2535,
+    "defect_rate_flagged": 0.043,
+    "defect_rate_unflagged": 0.168,
+    "lift": 0.26
+   },
+   "clang_v2only_tp": {
+    "flagged": 104,
+    "defect_rate_flagged": 0.288,
+    "defect_rate_unflagged": 0.051,
+    "lift": 5.61
+   },
+   "clang_clean_tp": {
+    "flagged": 2806,
+    "defect_rate_flagged": 0.052,
+    "defect_rate_unflagged": 0.259,
+    "lift": 0.2
+   }
+  }
+ },
+ "total_agreement": {
+  "gcc": {
+   "v1": 0,
+   "v2": 1094,
+   "both": 0,
+   "v1_only": 0,
+   "v2_only": 1094,
+   "jaccard": 0.0
+  },
+  "gcc_allwarn": {
+   "v1": 0,
+   "v2": 1321,
+   "both": 0,
+   "v1_only": 0,
+   "v2_only": 1321,
+   "jaccard": 0.0
+  },
+  "clang": {
+   "v1": 86,
+   "v2": 443,
+   "both": 85,
+   "v1_only": 1,
+   "v2_only": 358,
+   "jaccard": 0.191
+  },
+  "flawfinder": {
+   "v1": 4877,
+   "v2": 4877,
+   "both": 4877,
+   "v1_only": 0,
+   "v2_only": 0,
+   "jaccard": 1.0
+  },
+  "asan": {
+   "v1": 8,
+   "v2": 190,
+   "both": 5,
+   "v1_only": 3,
+   "v2_only": 185,
+   "jaccard": 0.026
+  },
+  "ubsan": {
+   "v1": 21,
+   "v2": 70,
+   "both": 8,
+   "v1_only": 13,
+   "v2_only": 62,
+   "jaccard": 0.096
+  },
+  "fuzz_ubsan": {
+   "v1": 499,
+   "v2": 732,
+   "both": 476,
+   "v1_only": 23,
+   "v2_only": 256,
+   "jaccard": 0.63
+  },
+  "fuzz_asan": {
+   "v1": 5,
+   "v2": 18,
+   "both": 0,
+   "v1_only": 5,
+   "v2_only": 18,
+   "jaccard": 0.0
+  },
+  "fuzz_signal": {
+   "v1": 203,
+   "v2": 48,
+   "both": 21,
+   "v1_only": 182,
+   "v2_only": 27,
+   "jaccard": 0.091
+  },
+  "oracle_fail": {
+   "v1": 967,
+   "v2": 641,
+   "both": 630,
+   "v1_only": 337,
+   "v2_only": 11,
+   "jaccard": 0.644
+  },
+  "oracle_pass": {
+   "v1": 1624,
+   "v2": 1865,
+   "both": 1561,
+   "v1_only": 63,
+   "v2_only": 304,
+   "jaccard": 0.81
+  }
+ },
+ "note_cppcheck": "excluded from agreement: v1=Premium 23.6.0, v2=OSS 2.11 placeholder",
+ "note_fuzz": "non-comparable: v2 channel strengthened (ASan in loop)",
+ "note_flawfinder": "pure-python, version-matched: strongest platform-equivalence signal"
+}
